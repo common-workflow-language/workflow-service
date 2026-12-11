@@ -24,6 +24,8 @@ env:
   # Pytest
   PYTEST_ADDOPTS: --color=yes
 
+permissions: {}
+
 jobs:
 
   tox:
@@ -33,7 +35,7 @@ jobs:
       fail-fast: false
       matrix:
         py-ver-major: [3]
-        py-ver-minor: [10, 11, 12, 13]
+        py-ver-minor: [10, 11, 12, 13, 14, 15]
         step: [lint, unit, bandit, mypy]
 
     env:
@@ -60,7 +62,7 @@ jobs:
       - name: Upgrade setuptools and install tox
         run: |
           pip install -U pip setuptools wheel
-          pip install "tox>=4" "tox-gh-actions"
+          pip install 'tox>4' tox-gh
 
       - name: MyPy cache
         if: ${{ matrix.step == 'mypy' }}
@@ -108,11 +110,11 @@ jobs:
       - name: Upgrade setuptools and install tox
         run: |
           pip install -U pip setuptools wheel
-          pip install "tox>=4" "tox-gh-actions"
+          pip install 'tox>4' tox-gh
 
       - if: ${{ matrix.step == 'pydocstyle' && github.event_name == 'pull_request'}}
         name: Create local branch for diff-quality for PRs
-        run: git branch ${GITHUB_BASE_REF} origin/${GITHUB_BASE_REF}
+        run: git branch "${GITHUB_BASE_REF}" "origin/${GITHUB_BASE_REF}"
         env:
           GITHUB_BASE_REF: ${{ github.base_ref }}
 
