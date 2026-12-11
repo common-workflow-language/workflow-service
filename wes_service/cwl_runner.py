@@ -166,7 +166,7 @@ class CWLRunnerBackend(WESBackend):
     def GetServiceInfo(self) -> dict[str, Any]:
         """Report metadata about this WES endpoint."""
         runner = cast(str, self.getopt("runner", default="cwl-runner"))
-        stdout, stderr = subprocess.Popen(  # nosec B603
+        stdout, stderr = subprocess.Popen(  # nosec subprocess_without_shell_equals_true
             [runner, "--version"], stderr=subprocess.PIPE
         ).communicate()
         r = {
@@ -187,14 +187,20 @@ class CWLRunnerBackend(WESBackend):
         """List the known workflow runs."""
         # FIXME #15 results don't page
         if not os.path.exists(os.path.join(os.getcwd(), "workflows")):
-            return {"workflows": [], "next_page_token": ""}
+            return {
+                "workflows": [],
+                "next_page_token": "",
+            }  # nosec hardcoded_password_string
         wf = []
         for entry in os.listdir(os.path.join(os.getcwd(), "workflows")):
             if os.path.isdir(os.path.join(os.getcwd(), "workflows", entry)):
                 wf.append(Workflow(entry))
 
         workflows = [{"run_id": w.run_id, "state": w.getstate()[0]} for w in wf]  # NOQA
-        return {"workflows": workflows, "next_page_token": ""}
+        return {
+            "workflows": workflows,
+            "next_page_token": "",
+        }  # nosec hardcoded_password_string
 
     def RunWorkflow(self, **args: str) -> dict[str, str]:
         """Submit the workflow run request."""
