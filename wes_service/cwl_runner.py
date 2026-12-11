@@ -103,7 +103,7 @@ class Workflow:
             with open(pid_file) as pid_fh:
                 pid = int(pid_fh.read())
             try:
-                (_pid, exit_status) = os.waitpid(pid, os.WNOHANG)
+                _pid, exit_status = os.waitpid(pid, os.WNOHANG)
                 if _pid != 0:
                     exit_code = exit_status >> 8
                     with open(exitcode_file, "w") as f:

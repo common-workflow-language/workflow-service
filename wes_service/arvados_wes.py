@@ -236,7 +236,7 @@ class ArvadosBackend(WESBackend):
                     stdout=subprocess.PIPE,
                     stderr=subprocess.PIPE,
                 )
-                (stdoutdata, stderrdata) = proc.communicate()
+                stdoutdata, stderrdata = proc.communicate()
                 if proc.returncode != 0:
                     api.container_requests().update(
                         uuid=cr_uuid, body={"priority": 0}
