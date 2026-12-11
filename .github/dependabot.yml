@@ -17,3 +17,5 @@ updates:
       group-by: dependency-name
       patterns:
         - "toil*"
+  cooldown:
+    default-days: 7
